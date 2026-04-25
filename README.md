@@ -62,6 +62,18 @@ hermes update       # Update to the latest version
 hermes doctor       # Diagnose any issues
 ```
 
+## Offline / Air-Gapped Install
+
+If your target machine is offline, use the offline bundle flow in
+[offline/README.md](offline/README.md). The intended path is:
+
+1. Download the repo zip on a limited-connectivity machine
+2. Copy the zip over USB
+3. Extract it on the offline machine
+4. Run `./scripts/install-from-zip.sh`
+
+This path is aimed at enterprise-controlled `pip`/`npm` installs and is focused on `hermes --tui` plus the OpenAI-compatible Hermes API server for Open WebUI. A prebuilt offline bundle remains available as an optional fallback.
+
 📖 **[Full documentation →](https://hermes-agent.nousresearch.com/docs/)**
 
 ## CLI vs Messaging Quick Reference

@@ -4,6 +4,9 @@ import subprocess
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SETUP_SCRIPT = REPO_ROOT / "setup-hermes.sh"
+BUILD_OFFLINE_SCRIPT = REPO_ROOT / "scripts" / "build-offline-bundle.sh"
+INSTALL_OFFLINE_SCRIPT = REPO_ROOT / "scripts" / "install-offline-bundle.sh"
+INSTALL_FROM_ZIP_SCRIPT = REPO_ROOT / "scripts" / "install-from-zip.sh"
 
 
 def test_setup_hermes_script_is_valid_shell():
@@ -19,3 +22,9 @@ def test_setup_hermes_script_has_termux_path():
     assert "constraints-termux.txt" in content
     assert "$PREFIX/bin" in content
     assert "Skipping tinker-atropos on Termux" in content
+
+
+def test_offline_bundle_scripts_exist():
+    assert BUILD_OFFLINE_SCRIPT.exists()
+    assert INSTALL_OFFLINE_SCRIPT.exists()
+    assert INSTALL_FROM_ZIP_SCRIPT.exists()
