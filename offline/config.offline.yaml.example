@@ -1,0 +1,49 @@
+model:
+  default: local-model
+  provider: custom
+  base_url: http://127.0.0.1:11434/v1
+
+toolsets:
+  - hermes-cli
+  - hermes-api-server
+
+platform_toolsets:
+  cli:
+    - hermes-cli
+  api_server:
+    - hermes-api-server
+
+platforms:
+  api_server:
+    enabled: true
+    extra:
+      host: 127.0.0.1
+      port: 8642
+      model_name: local-model
+
+terminal:
+  backend: local
+  cwd: .
+  timeout: 180
+  lifetime_seconds: 300
+
+auxiliary:
+  compression:
+    provider: main
+  web_extract:
+    provider: main
+  session_search:
+    provider: main
+  skills_hub:
+    provider: main
+  approval:
+    provider: main
+  mcp:
+    provider: main
+  flush_memories:
+    provider: main
+  title_generation:
+    provider: main
+
+stt:
+  enabled: false
